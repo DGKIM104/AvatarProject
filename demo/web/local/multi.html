@@ -1,0 +1,9 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>操作者を並べて表示</title>
+<style>body{margin:0;background:#d1d5db;font:15px system-ui,sans-serif}#g{display:grid;gap:6px;padding:6px}iframe{width:100%;height:calc(56.25vw / var(--c) + 200px);border:0;border-radius:8px;background:#f3f4f6}</style>
+<div id="g"></div><script>
+const o = new URLSearchParams(location.hash.slice(1)).getAll('o'), g = document.getElementById('g');
+g.style.setProperty('--c', o.length <= 4 ? 2 : 3);
+g.style.gridTemplateColumns = `repeat(${o.length <= 4 ? 2 : 3}, minmax(0, 1fr))`;
+// 1 人目は一番上の段、2 人目は真ん中、3 人目は低画質、と順に変えて、段の送り分けを見せる
+o.forEach((h, i) => { const f = document.createElement('iframe'); f.allow = 'microphone; autoplay'; f.src = '/operator#' + h + '&q=' + (2 - i % 3); g.append(f); });
+</script></html>

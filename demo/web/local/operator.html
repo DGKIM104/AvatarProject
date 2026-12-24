@@ -1,0 +1,17 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>操作者用画面</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;color:#111827;background:#f3f4f6}main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:12px;padding:12px}
+.vid{position:relative;background:#000;border-radius:8px;overflow:hidden;aspect-ratio:16/9}video{width:100%;height:100%;object-fit:contain}#stale{position:absolute;inset:auto 0 0 0;background:#b91c1c;color:#fff;padding:8px;font-weight:700}
+.card{background:#fff;border-radius:8px;padding:12px;margin-bottom:12px}button,select,input{font:inherit;padding:6px 10px;margin:2px}td{padding:2px 8px;border-bottom:1px solid #e5e7eb}td:last-child{text-align:right;font-variant-numeric:tabular-nums}[hidden]{display:none!important}
+.mini main{display:flex;flex-direction:column;gap:0;padding:4px}.mini aside{order:-1}.mini aside .card:nth-child(n+2){display:none}.mini .card{padding:6px;margin:4px 0}.mini #join,.mini #lat,.mini #full,.mini label,.mini #log>:nth-child(n+3),.mini br{display:none}#sum{display:none}.mini #sum{display:block;font-weight:700}
+#over{position:fixed;inset:0;background:#fff;z-index:9;display:flex;gap:40px;align-items:center;justify-content:center;font-size:22px}#code{width:min(80vh,60vw);height:min(80vh,60vw);image-rendering:pixelated}#big{font-size:44px;font-weight:700}
+</style>
+<main><div><div class="vid"><video id="v" autoplay playsinline muted></video><div id="stale">映像を待っています</div></div>
+<div class="card"><b>指示</b> <span id="btns"></span><div id="log"></div></div></div>
+<aside><div class="card"><button id="join">接続する</button> <b id="me"></b> <span id="conn">未接続</span><div id="sum"></div><br>
+画質 <select id="q"><option value="2">一番上の段</option><option value="1">真ん中の段</option><option value="0">低画質</option></select>
+<button id="full">全画面</button> <button id="lat">遅れを測る</button><br><label><input type="checkbox" id="snd"> 音を出す</label> <label><input type="checkbox" id="mic"> マイク</label></div>
+<div class="card"><b>測定</b><table id="t"></table></div>
+<div class="card">条件 <input id="label" value="1 Wi-Fi"><br><button id="rec">記録を始める</button> <button id="save" disabled>CSV を保存</button> <span id="n"></span></div></aside></main>
+<div id="over" hidden><canvas id="code"></canvas><div>iPhone でこの QR コードを<br>大きく映してください<br><br>映像の遅れ（中央値）<div id="big">—</div><div id="cnt"></div><br><button id="close">閉じる</button></div></div>
+<script src="/avatar/livekit-client.umd.js"></script><script src="/vendor/jsQR.js"></script><script src="/vendor/qrcode.js"></script><script src="/operator.js"></script></html>

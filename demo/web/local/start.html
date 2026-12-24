@@ -1,0 +1,25 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>通信デモ：リンク作成</title>
+<style>body{font:16px/1.7 system-ui,sans-serif;max-width:760px;margin:32px auto;padding:0 16px;color:#111827}button,a.b{font:inherit;padding:8px 16px;border:1px solid #1e40af;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;cursor:pointer}#qr svg{width:360px;height:360px}.err{color:#b91c1c}</style>
+<h1>インターネット通信デモ</h1>
+<p>押すたびに新しい部屋ができます。リンクの期限は 4 時間です。リンクを知っている人は入れるので、ほかの人に送らないでください。</p>
+<p>操作者の人数 <select id="n" style="font:inherit;padding:6px"><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select> <button id="make">リンクを作る</button></p><div id="out"></div>
+<script src="/vendor/qrcode.js"></script>
+<script>
+document.getElementById('make').onclick = async () => {
+  const out = document.getElementById('out'); out.textContent = '';
+  const l = await (await fetch('/api/links?n=' + document.getElementById('n').value, { method: 'POST' })).json();
+  const add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; out.append(e); return e; };
+  if (l.error) return add('p', l.error, 'err');
+  add('h2', '1. 操作者（この PC）'); l.operators.forEach((u, i) => { const o = add('a', l.operators.length > 1 ? `操作者 ${i + 1}` : '操作者用画面を開く', 'b'); o.href = u; o.target = '_blank'; o.style.marginRight = '8px'; });
+  if (l.operators.length > 1) {
+    add('p', '1 人ずつ開くか、下のボタンで全員を 1 つの画面に並べます。');
+    const m = add('a', '全員を並べて開く', 'b'); m.id = 'multi'; m.target = '_blank'; m.href = '/multi#' + new URLSearchParams(l.operators.map((u) => ['o', u.split('#')[1]]));
+  }
+  add('h2', '2. アバター（iPhone）');
+  if (l.avatarPublic) {
+    add('p', 'iPhone のカメラで読み取り、Safari で開いてください。');
+    const q = qrcode(0, 'L'); q.addData(l.avatarPublic); q.make(); const d = add('div', ''); d.id = 'qr'; d.innerHTML = q.createSvgTag({ scalable: true });
+  } else add('p', 'アバター用画面をまだ Web に公開していません。公開後、.env の PUBLIC_BASE_URL に書くと QR コードが出ます。');
+  const a = add('a', 'この PC のカメラで試す'); a.href = l.avatarLocal; a.target = '_blank'; a.id = 'av';
+};
+</script></html>
